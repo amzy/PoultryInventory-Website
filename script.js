@@ -6,6 +6,7 @@ const $=(s,c=document)=>c.querySelector(s);const $$=(s,c=document)=>[...c.queryS
   const endpoint='https://asia-south1-poultryinventory.cloudfunctions.net/getPublicEggPriceForecast';
   const byId=id=>document.getElementById(id);
   const validPrice=value=>value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))&&Number(value)>=1&&Number(value)<=20;
+  const forecastValue=value=>{const candidate=value&&typeof value==='object'?(value.projection??value.value??value.price):value;return validPrice(candidate)?Number(candidate):null;};
   const priceText=value=>'₹'+new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value));
   const dateText=value=>{
     if(!value)return 'Date not supplied';
@@ -47,14 +48,14 @@ const $=(s,c=document)=>c.querySelector(s);const $$=(s,c=document)=>[...c.queryS
       }
       const horizons=[['1','1 day'],['3','3 days'],['7','7 days'],['14','14 days'],['30','30 days']];
       const predictions=forecast.predictions&&typeof forecast.predictions==='object'?forecast.predictions:{};
-      const values=horizons.map(([key])=>({label:key+'d',value:predictions[key]}));
+      const values=horizons.map(([key])=>({label:key+'d',value:forecastValue(predictions[key])}));
       const container=byId('forecast-horizons');
       if(container){
         container.innerHTML='';
         horizons.forEach(([key,label])=>{
           const card=document.createElement('div'),caption=document.createElement('span'),amount=document.createElement('b');
           card.className='forecast-horizon';caption.textContent=label;
-          amount.textContent=validPrice(predictions[key])?priceText(predictions[key]):'—';
+          const predicted=forecastValue(predictions[key]);amount.textContent=predicted!==null?priceText(predicted):'—';
           card.append(caption,amount);container.appendChild(card);
         });
       }
