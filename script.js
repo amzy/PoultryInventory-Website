@@ -61,7 +61,7 @@ const $=(s,c=document)=>c.querySelector(s);const $$=(s,c=document)=>[...c.queryS
       }
       drawChart(values);
       const updated=byId('forecast-updated');
-      if(updated)updated.textContent=Object.keys(predictions).some(k=>validPrice(predictions[k]))?'Forecast date: '+dateText(forecast.date)+' · Model '+(forecast.impactModelVersion||forecast.modelVersion||'current'):'Forecast is waiting for the first cached model result.';
+      if(updated)updated.textContent=Object.keys(predictions).some(k=>validPrice(predictions[k]))?'Forecast updated: '+dateText(forecast.date):'Forecast information is not available yet.';
       const source=byId('forecast-source');
       if(source)source.textContent='Ajmer NECC · '+(forecast.predictionStatus==='preliminary'?'Preliminary':'Authoritative')+' forecast';
     }catch(error){
