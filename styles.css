@@ -85,3 +85,95 @@
   .footer-grid{grid-template-columns:1fr}
   .footer-brand{grid-column:auto}
 }
+
+
+/* Public Ajmer egg-price forecast */
+.forecast-section{background:linear-gradient(180deg,#f7fbf8 0%,#fff 100%);position:relative;overflow:hidden}
+.forecast-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.forecast-heading h2{font-size:clamp(34px,4vw,48px);line-height:1.05;letter-spacing:-1.8px;margin:8px 0}
+.forecast-heading h2 span{color:var(--green)}
+.forecast-heading p{max-width:640px;color:var(--muted);margin:0;font-size:15px}
+.forecast-model-pill{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid #d8e9df;background:#fff;border-radius:999px;padding:10px 14px;color:#315c49;font-size:12px;font-weight:800}
+.forecast-live-dot{width:8px;height:8px;border-radius:50%;background:#22a56a;box-shadow:0 0 0 4px #e1f5e9}
+.forecast-panel{border:1px solid #dcebe2;border-radius:26px;background:#fff;box-shadow:0 24px 70px rgba(16,61,43,.09);padding:26px}
+.forecast-top-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:16px}
+.forecast-current{position:relative;overflow:hidden;border-radius:20px;padding:24px;background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.2),transparent 42%),linear-gradient(135deg,#0c6b4f,#148760);color:#fff;min-height:230px}
+.forecast-current:after{content:"₹";position:absolute;right:16px;bottom:-46px;font-size:190px;line-height:1;font-weight:900;color:rgba(255,255,255,.07);pointer-events:none}
+.forecast-label{font-size:12px;font-weight:800;letter-spacing:.02em;opacity:.82}
+.forecast-current-value{font-size:clamp(42px,5vw,62px);font-weight:900;line-height:1.12;letter-spacing:-2px;margin-top:15px;position:relative;z-index:1}
+.forecast-unit{font-size:13px;font-weight:700;opacity:.85}
+.forecast-market-meta{font-size:11px;opacity:.8;margin-top:20px;position:relative;z-index:1}
+.forecast-market-change{font-size:12px;font-weight:800;margin-top:6px;position:relative;z-index:1}
+.forecast-summary{padding:23px;border:1px solid #e5eee8;border-radius:20px;background:#fbfdfb}
+.forecast-summary .forecast-label{color:var(--green);opacity:1;text-transform:uppercase;letter-spacing:.08em}
+.forecast-summary h3{font-size:21px;letter-spacing:-.5px;margin:8px 0}
+.forecast-summary>p{font-size:12px;color:var(--muted);margin:0;max-width:600px}
+.forecast-horizons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:21px}
+.forecast-horizon{background:#fff;border:1px solid #e4eee8;border-radius:13px;padding:11px 9px;min-width:0}
+.forecast-horizon span{display:block;font-size:10px;color:#71847b;font-weight:700}
+.forecast-horizon b{display:block;font-size:16px;color:#174b37;margin-top:4px;white-space:nowrap}
+.forecast-chart-wrap{margin-top:19px;padding:22px 22px 14px;border:1px solid #e5eee8;border-radius:20px}
+.forecast-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.forecast-chart-head h3{font-size:16px;margin:0}
+.forecast-chart-head p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.forecast-chart-unit{font-size:11px;font-weight:800;color:var(--green);background:#eaf6ef;border-radius:999px;padding:7px 10px}
+.forecast-chart{min-height:210px;margin-top:12px;overflow:hidden}
+.forecast-chart svg{width:100%;height:210px;display:block;overflow:visible}
+.forecast-chart-loading{height:190px;display:grid;place-items:center;color:#819188;font-size:12px}
+.forecast-footer{display:flex;justify-content:space-between;gap:12px;padding:15px 3px 0;color:#74847c;font-size:11px}
+.forecast-disclaimer{font-size:11px;color:#839089;margin:13px 2px 0}
+.forecast-error{padding:24px;text-align:center;color:#7b5141;font-size:13px}
+@media(max-width:760px){
+ .forecast-heading{display:block;margin-bottom:17px}
+ .forecast-heading p{font-size:13px}
+ .forecast-model-pill{margin-top:14px}
+ .forecast-panel{padding:12px;border-radius:20px}
+ .forecast-top-grid{grid-template-columns:1fr;gap:10px}
+ .forecast-current{min-height:190px;padding:20px}
+ .forecast-current-value{font-size:50px}
+ .forecast-summary{padding:17px}
+ .forecast-summary h3{font-size:18px}
+ .forecast-horizons{gap:5px;margin-top:16px}
+ .forecast-horizon{padding:9px 5px;border-radius:10px}
+ .forecast-horizon span{font-size:9px}
+ .forecast-horizon b{font-size:12px}
+ .forecast-chart-wrap{padding:16px 11px 9px;margin-top:10px}
+ .forecast-chart-head h3{font-size:14px}
+ .forecast-chart svg{height:190px}
+ .forecast-chart{min-height:190px}
+ .forecast-footer{display:block;line-height:1.8;padding:11px 3px 0}
+}
+
+/* Site-wide visual refresh: softer editorial spacing, crisp surfaces and stronger hierarchy. */
+:root{--green:#086448;--green-2:#11916a;--green-3:#e4f5eb;--ink:#102b25;--muted:#63756e;--cream:#f7faf7;--line:#e1ebe4;--shadow:0 22px 60px rgba(15,55,39,.09);--radius:24px}
+body{background:#fbfdfb;color:var(--ink);letter-spacing:-.01em}
+.site-header{inset:12px 0 auto}
+.nav-shell{height:70px;border-radius:20px;background:rgba(255,255,255,.9);border-color:rgba(219,234,224,.88);box-shadow:0 14px 42px rgba(14,54,39,.09)}
+.nav-links{gap:24px;color:#405c50}
+.nav-cta,.btn-primary{border-radius:13px;background:linear-gradient(135deg,#086448,#11916a);box-shadow:0 12px 26px rgba(8,100,72,.2)}
+.hero{padding-top:160px;background:radial-gradient(ellipse at 78% 20%,rgba(179,226,196,.5),transparent 40%),radial-gradient(ellipse at 8% 90%,rgba(227,245,233,.65),transparent 42%),linear-gradient(180deg,#f6fbf7 0%,#fff 100%)}
+.hero h1{letter-spacing:-3.4px}
+.hero h1 span{background:linear-gradient(100deg,#086448,#21a477);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{border-color:#cfe6d7;background:rgba(255,255,255,.82);box-shadow:0 5px 18px rgba(22,88,58,.05)}
+.hero-visual{filter:drop-shadow(0 18px 36px rgba(18,67,45,.08))}
+.section{padding:88px 0}
+.section-soft{background:linear-gradient(180deg,#f5faf6,#fbfdfb)}
+.section h2,.tour-copy h2{letter-spacing:-1.7px}
+.feature-card,.panel,.demo-window{border-radius:22px;border-color:#e2ece5;box-shadow:0 12px 34px rgba(18,59,47,.055)}
+.feature-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.feature-card:hover{transform:translateY(-5px);border-color:#b9ddc8;box-shadow:0 22px 46px rgba(18,75,48,.1)}
+.feature-icon,.why-icon{border-radius:15px;background:linear-gradient(145deg,#e6f6eb,#f5fbf6)}
+.panel{background:rgba(255,255,255,.92)}
+.screen-phone{border-color:#d7e6dc;box-shadow:0 12px 26px rgba(12,55,36,.1)}
+.marketing-band{border:1px solid #dcebe1;background:linear-gradient(135deg,#f0f8f2,#fff);border-radius:24px;box-shadow:var(--shadow)}
+.cta-card{border-radius:28px;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.15),transparent 34%),linear-gradient(125deg,#073f30,#0c7655 68%,#168c66);box-shadow:0 25px 65px rgba(5,65,44,.2)}
+.footer{background:#082f25}
+.footer-brand p,.footer-links a,.footer-bottom{color:#b9d0c4}
+.footer-links a:hover{color:#fff}
+@media(max-width:760px){
+ .site-header{inset:7px 0 auto}
+ .nav-shell{height:56px}
+ .hero{padding-top:94px}
+ .section{padding:54px 0}
+ .feature-card:hover{transform:none}
+}

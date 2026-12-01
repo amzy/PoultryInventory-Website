@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0c6b4f">
-  <meta name="description" content="OvalOasis is a simple poultry farm management app for daily records, expenses, sales, lifting, reports and multi-flock tracking.">
+  <meta name="description" content="Manage poultry farms with OvalOasis: daily records, inventory, finance, sales and AI-powered Ajmer egg price forecasts.">
   <meta property="og:title" content="OvalOasis — Smart Farming. Better Tomorrow.">
   <meta property="og:description" content="Manage your poultry farm smarter with OvalOasis.">
   <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <title>OvalOasis | Poultry Farm Management App</title>
+  <title>OvalOasis | Poultry Farm Management & AI Egg Price Forecast</title>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
       <div class="nav-links">
         <a class="active" href="#home">Home</a>
+        <a href="#forecast">AI Forecast</a>
         <a href="#features">Features</a>
         <a href="#why">Why OvalOasis</a>
         <a href="#screenshots">Screenshots</a>
@@ -100,6 +101,56 @@
   </div>
 </section>
 
+
+<section class="section forecast-section" id="forecast">
+  <div class="container">
+    <div class="forecast-heading reveal">
+      <div>
+        <div class="section-kicker">AI-powered market insight · Ajmer NECC</div>
+        <h2>Egg Price <span>Forecast</span></h2>
+        <p>Live market reference and AI predictions powered by the same forecasting model used in the OvalOasis app.</p>
+      </div>
+      <div class="forecast-model-pill"><span class="forecast-live-dot"></span> App model · Live data</div>
+    </div>
+    <div class="forecast-panel reveal">
+      <div class="forecast-top-grid">
+        <article class="forecast-current">
+          <div class="forecast-label" id="market-price-label">Today's Ajmer market price</div>
+          <div class="forecast-current-value" id="market-price-value" aria-live="polite">—</div>
+          <div class="forecast-unit">per egg</div>
+          <div class="forecast-market-meta" id="market-price-meta">Loading verified market data…</div>
+          <div class="forecast-market-change" id="market-price-change"></div>
+        </article>
+        <article class="forecast-summary">
+          <div class="forecast-label">AI forecast overview</div>
+          <h3>Know the possible price direction ahead.</h3>
+          <p>The existing Ridge baseline and hatchery-impact model work together to produce the forecast. No separate website formula is used.</p>
+          <div class="forecast-horizons" id="forecast-horizons">
+            <div class="forecast-horizon"><span>1 day</span><b>—</b></div>
+            <div class="forecast-horizon"><span>3 days</span><b>—</b></div>
+            <div class="forecast-horizon"><span>7 days</span><b>—</b></div>
+            <div class="forecast-horizon"><span>14 days</span><b>—</b></div>
+            <div class="forecast-horizon"><span>30 days</span><b>—</b></div>
+          </div>
+        </article>
+      </div>
+      <div class="forecast-chart-wrap">
+        <div class="forecast-chart-head">
+          <div><h3>Predicted price trend</h3><p>Forecast horizon · price per egg</p></div>
+          <span class="forecast-chart-unit">All values in ₹</span>
+        </div>
+        <div id="forecast-chart" class="forecast-chart" role="img" aria-label="AI egg price forecast chart">
+          <div class="forecast-chart-loading">Preparing forecast chart…</div>
+        </div>
+      </div>
+      <div class="forecast-footer">
+        <span id="forecast-updated">Forecast data is loading.</span>
+        <span id="forecast-source">Ajmer · Rajasthan</span>
+      </div>
+    </div>
+    <p class="forecast-disclaimer">Forecasts are model estimates, not guaranteed market prices. Actual rates may change with market conditions.</p>
+  </div>
+</section>
 <section class="section section-soft" id="features">
   <div class="container">
     <div class="section-head reveal">
